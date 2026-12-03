@@ -111,19 +111,19 @@ export default function HomePage() {
         onResumeClick={() => setShowResumeModal(true)}
       />
 
-      {/* 3) Projects / Videos Showcase: Placed immediately at the top so every visitor sees videos right away */}
+      {/* 3) About Section: System Profile, Framed Portrait with White Bloom, 3 Stat Cards, Karmayogi Studio Block */}
+      <AboutSection
+        portraitUrl="/assets/portrait-hero-dark.jpg"
+        logoUrl={logoUrl}
+      />
+
+      {/* 4) Projects / Videos Showcase: Placed immediately after System Profile */}
       <ProjectsSection
         videos={videos}
         onOpenModal={(video, playlist) => {
           setModalPlaylist(playlist && playlist.length > 0 ? playlist : videos);
           setActiveModalVideo(video);
         }}
-      />
-
-      {/* 4) About Section: System Profile, Framed Portrait with White Bloom, 3 Stat Cards, Karmayogi Studio Block */}
-      <AboutSection
-        portraitUrl="/assets/portrait-hero-dark.jpg"
-        logoUrl={logoUrl}
       />
 
       {/* 5) Tech Stack: # TECHNICAL STACK Dual Infinite Horizontal Marquee (Pure Editing & AI Tools) */}
