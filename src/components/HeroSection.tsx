@@ -40,7 +40,7 @@ export default function HeroSection({
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-between pt-24 pb-12 overflow-hidden bg-[#0A0A0A] select-none"
+      className="relative min-h-[76vh] lg:min-h-[82vh] flex flex-col justify-between pt-24 pb-8 overflow-hidden bg-[#0A0A0A] select-none"
     >
       {/* Top subtle radial spotlight glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-radial from-white/[0.07] via-white/[0.02] to-transparent blur-3xl pointer-events-none -z-10" />

@@ -20,6 +20,7 @@ export default function HomePage() {
   const [videos, setVideos] = useState<VideoProject[]>([]);
   const [settings, setSettings] = useState<StudioSettings | null>(null);
   const [activeModalVideo, setActiveModalVideo] = useState<VideoProject | null>(null);
+  const [modalPlaylist, setModalPlaylist] = useState<VideoProject[]>([]);
   const [showResumeModal, setShowResumeModal] = useState(false);
 
   useEffect(() => {
@@ -110,23 +111,26 @@ export default function HomePage() {
         onResumeClick={() => setShowResumeModal(true)}
       />
 
-      {/* 3) About Section: System Profile, Framed Portrait with White Bloom, 3 Stat Cards, Karmayogi Studio Block */}
+      {/* 3) Projects / Videos Showcase: Placed immediately at the top so every visitor sees videos right away */}
+      <ProjectsSection
+        videos={videos}
+        onOpenModal={(video, playlist) => {
+          setModalPlaylist(playlist && playlist.length > 0 ? playlist : videos);
+          setActiveModalVideo(video);
+        }}
+      />
+
+      {/* 4) About Section: System Profile, Framed Portrait with White Bloom, 3 Stat Cards, Karmayogi Studio Block */}
       <AboutSection
         portraitUrl="/assets/portrait-hero-dark.jpg"
         logoUrl={logoUrl}
       />
 
-      {/* 4) Tech Stack: # TECHNICAL STACK Dual Infinite Horizontal Marquee (Pure Editing & AI Tools) */}
+      {/* 5) Tech Stack: # TECHNICAL STACK Dual Infinite Horizontal Marquee (Pure Editing & AI Tools) */}
       <TechStackSection />
 
-      {/* 5) Engineering Roadmap: // ENGINEERING ROADMAP 4 Execution Root Cards */}
+      {/* 6) Engineering Roadmap: // ENGINEERING ROADMAP 4 Execution Root Cards */}
       <RoadmapSection />
-
-      {/* 6) Projects: // PORTFOLIO WORK Horizontal Scrollable Cards with Video Player Modal */}
-      <ProjectsSection
-        videos={videos}
-        onOpenModal={(video) => setActiveModalVideo(video)}
-      />
 
       {/* 7) Footer with Direct WhatsApp (+91 6202842908) and Email (piyushkumargupta159@gmail.com) */}
       <Footer logoUrl={logoUrl} studioName="KARMAYOG STUDIO" />
@@ -138,7 +142,7 @@ export default function HomePage() {
       {activeModalVideo && (
         <FullscreenVideoModal
           video={activeModalVideo}
-          allVideos={videos}
+          allVideos={modalPlaylist.length > 0 ? modalPlaylist : videos}
           onClose={() => setActiveModalVideo(null)}
           onSelectVideo={(v) => setActiveModalVideo(v)}
           logoUrl={logoUrl}

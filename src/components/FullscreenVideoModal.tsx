@@ -41,6 +41,7 @@ export default function FullscreenVideoModal({
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(1);
   const [progress, setProgress] = useState(0);
+  const [bufferedProgress, setBufferedProgress] = useState(0);
   const [playbackRate, setPlaybackRate] = useState(1.0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showUnmuteHint, setShowUnmuteHint] = useState(false);
@@ -49,12 +50,13 @@ export default function FullscreenVideoModal({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const bufferTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const wasPlayingBeforeStallRef = useRef<boolean>(false);
 
   const handleWaiting = () => {
     if (bufferTimeoutRef.current) clearTimeout(bufferTimeoutRef.current);
     bufferTimeoutRef.current = setTimeout(() => {
       setIsBuffering(true);
-    }, 400);
+    }, 650);
   };
 
   const handleClearBuffering = () => {
@@ -107,8 +109,11 @@ export default function FullscreenVideoModal({
     const vid = videoRef.current;
     vid.currentTime = 0;
     vid.playbackRate = playbackRate;
-    vid.volume = 1;
+    vid.volume = volume;
+    setProgress(0);
+    setBufferedProgress(0);
     handleClearBuffering();
+    wasPlayingBeforeStallRef.current = true;
 
     // Try unmuted play first
     vid.muted = false;
@@ -122,7 +127,7 @@ export default function FullscreenVideoModal({
           setShowUnmuteHint(false);
         })
         .catch(() => {
-          // If browser blocked unmuted autoplay (common on mobile), play muted so visual starts
+          // If browser blocked unmuted autoplay (common on mobile), play muted so visual starts immediately
           vid.muted = true;
           setIsMuted(true);
           setShowUnmuteHint(true);
@@ -270,11 +275,21 @@ export default function FullscreenVideoModal({
     }
   };
 
+  const updateBuffered = () => {
+    if (!videoRef.current) return;
+    const vid = videoRef.current;
+    if (vid.duration > 0 && vid.buffered.length > 0) {
+      const end = vid.buffered.end(vid.buffered.length - 1);
+      setBufferedProgress(Math.min(100, (end / vid.duration) * 100));
+    }
+  };
+
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     const cur = videoRef.current.currentTime;
     const dur = videoRef.current.duration;
     if (dur > 0) setProgress((cur / dur) * 100);
+    updateBuffered();
   };
 
   const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -337,16 +352,19 @@ export default function FullscreenVideoModal({
           />
 
           <video
+            key={video.id}
             ref={videoRef}
             src={video.videoUrl}
             poster={video.thumbnailUrl}
             playsInline
             webkit-playsinline="true"
             x5-playsinline="true"
-            preload="metadata"
+            preload="auto"
             loop
+            onProgress={updateBuffered}
             onTimeUpdate={handleTimeUpdate}
             onPlay={() => {
+              wasPlayingBeforeStallRef.current = true;
               setIsPlaying(true);
               handleClearBuffering();
             }}
@@ -355,13 +373,25 @@ export default function FullscreenVideoModal({
               handleClearBuffering();
             }}
             onWaiting={handleWaiting}
+            onStalled={() => {
+              handleWaiting();
+            }}
             onPlaying={() => {
               setIsPlaying(true);
               handleClearBuffering();
             }}
-            onCanPlay={handleClearBuffering}
-            onCanPlayThrough={handleClearBuffering}
-            onLoadedData={handleClearBuffering}
+            onCanPlay={() => {
+              handleClearBuffering();
+              updateBuffered();
+            }}
+            onCanPlayThrough={() => {
+              handleClearBuffering();
+              updateBuffered();
+            }}
+            onLoadedData={() => {
+              handleClearBuffering();
+              updateBuffered();
+            }}
             onVolumeChange={() => {
               if (videoRef.current) setIsMuted(videoRef.current.muted);
             }}
@@ -482,12 +512,19 @@ export default function FullscreenVideoModal({
             </div>
           </div>
 
-          {/* Scrubber Progress Bar */}
+          {/* Scrubber Progress Bar with Buffered Indicator */}
           <div
-            className="absolute bottom-0 inset-x-0 h-1.5 bg-white/20 cursor-pointer z-40 hover:h-2 transition-all"
+            className="absolute bottom-0 inset-x-0 h-1.5 bg-white/15 cursor-pointer z-40 hover:h-2 transition-all"
             onClick={handleSeek}
           >
-            <div className="h-full bg-emerald-400" style={{ width: `${progress}%` }} />
+            <div
+              className="absolute inset-y-0 left-0 bg-white/30 transition-all duration-300"
+              style={{ width: `${bufferedProgress}%` }}
+            />
+            <div
+              className="relative h-full bg-emerald-400 transition-all duration-100"
+              style={{ width: `${progress}%` }}
+            />
           </div>
         </div>
 

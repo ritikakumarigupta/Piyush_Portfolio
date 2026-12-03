@@ -16,16 +16,19 @@ import { VideoProject } from "@/lib/db";
 
 interface ProjectsSectionProps {
   videos: VideoProject[];
-  onOpenModal: (video: VideoProject) => void;
+  onOpenModal: (video: VideoProject, playlist?: VideoProject[]) => void;
 }
 
 export default function ProjectsSection({ videos, onOpenModal }: ProjectsSectionProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [activeCardIndex, setActiveCardIndex] = useState<number>(1);
+  const [activeCardIndex, setActiveCardIndex] = useState<number>(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Category filter state: null means no category chosen yet (User asked: "don't show it, give me option that i will select it then show video")
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  // Quick filter at top of Showcase ("All", "Personal Brand", "AI Content")
+  const [topFilter, setTopFilter] = useState<string>("All");
+
+  // Category vault defaults to "Personal Brand" so videos are immediately visible
+  const [selectedCategory, setSelectedCategory] = useState<string | null>("Personal Brand");
 
   // Available Category Options Requested by User:
   // 1. Personal Brand
@@ -749,48 +752,55 @@ export default function ProjectsSection({ videos, onOpenModal }: ProjectsSection
     return () => clearInterval(interval);
   }, [isPaused]);
 
-  // Filtered videos for Requirement 5 (integrated category section)
+  const filterByCat = (list: VideoProject[], catId: string) => {
+    const sel = catId.toLowerCase();
+    if (sel === "all") return list;
+    return list.filter((p) => {
+      const pCat = (p.category || "").toLowerCase();
+      if (sel === "personal brand") {
+        return pCat.includes("personal") || pCat.includes("brand") || pCat.includes("ads") || pCat.includes("reel");
+      }
+      if (sel === "ai content") {
+        return pCat.includes("ai") || pCat.includes("cinema") || pCat.includes("motion");
+      }
+      if (sel === "vfx") {
+        return pCat.includes("vfx") || pCat.includes("reels");
+      }
+      if (sel === "upcoming project") {
+        return pCat.includes("upcoming") || pCat.includes("corporate") || pCat.includes("trailer") || pCat.includes("concept");
+      }
+      return pCat.includes(sel);
+    });
+  };
+
+  const featuredFilteredProjects = filterByCat(displayProjects, topFilter);
+
+  // Filtered videos for integrated category section
   const categoryVideos = selectedCategory
-    ? displayProjects.filter((p) => {
-        const pCat = (p.category || "").toLowerCase();
-        const sel = selectedCategory.toLowerCase();
-        if (sel === "personal brand") {
-          return pCat.includes("personal") || pCat.includes("brand") || pCat.includes("ads") || pCat.includes("reel");
-        }
-        if (sel === "ai content") {
-          return pCat.includes("ai") || pCat.includes("cinema") || pCat.includes("motion");
-        }
-        if (sel === "vfx") {
-          return pCat.includes("vfx") || pCat.includes("reels");
-        }
-        if (sel === "upcoming project") {
-          return pCat.includes("upcoming") || pCat.includes("corporate") || pCat.includes("trailer") || pCat.includes("concept");
-        }
-        return pCat.includes(sel);
-      })
+    ? filterByCat(displayProjects, selectedCategory)
     : [];
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32 bg-[#0A0A0A] overflow-hidden">
+    <section id="projects" className="relative py-12 sm:py-16 bg-[#0A0A0A] overflow-hidden border-t border-white/5">
       {/* Background radial spotlight */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-radial from-white/[0.05] to-transparent blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Eyebrow */}
-        <div className="mb-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <span className="eyebrow-tag">
-            // PORTFOLIO WORK
+            // PORTFOLIO WORK • {displayProjects.length} VIDEOS READY
           </span>
         </div>
 
         {/* Section Heading + Shift Arrows */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-6">
           <div>
             <h2 className="font-archivo text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">
               Featured Portfolio Work
             </h2>
             <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-xl">
-              Smooth auto-shifting showcase. Click any project to play full cinematic resolution with sound.
+              Tap any video to stream immediately in smooth HD with full audio.
             </p>
           </div>
 
@@ -815,6 +825,35 @@ export default function ProjectsSection({ videos, onOpenModal }: ProjectsSection
           </div>
         </div>
 
+        {/* Quick Category Filter Pills right at top so visitors immediately browse Brand / AI / All */}
+        <div className="flex flex-wrap items-center gap-2.5 mb-6">
+          {[
+            { id: "All", label: `All Videos (${displayProjects.length})` },
+            { id: "Personal Brand", label: `Personal Brand (${filterByCat(displayProjects, "Personal Brand").length})` },
+            { id: "AI Content", label: `AI Videos (${filterByCat(displayProjects, "AI Content").length})` },
+          ].map((tab) => {
+            const active = topFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  setTopFilter(tab.id);
+                  if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ left: 0, behavior: "smooth" });
+                  }
+                }}
+                className={`px-4 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer border ${
+                  active
+                    ? "bg-emerald-400 text-black border-emerald-300 shadow-lg shadow-emerald-500/20"
+                    : "bg-neutral-900/80 text-neutral-300 border-white/10 hover:border-white/30 hover:text-white"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Horizontally Scrollable Row with Smooth Auto-Shift */}
         <div
           ref={scrollContainerRef}
@@ -823,7 +862,7 @@ export default function ProjectsSection({ videos, onOpenModal }: ProjectsSection
           className="flex items-stretch gap-6 overflow-x-auto pb-8 pt-2 scrollbar-none snap-x snap-mandatory"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          {displayProjects.map((project, idx) => {
+          {featuredFilteredProjects.map((project, idx) => {
             const projectNum = String(idx + 1).padStart(2, "0");
             const isCenter = idx === activeCardIndex;
 
@@ -836,7 +875,7 @@ export default function ProjectsSection({ videos, onOpenModal }: ProjectsSection
                     ? "ring-1 ring-white/30 shadow-2xl shadow-black/80 scale-[1.01]"
                     : "opacity-90 hover:opacity-100"
                 }`}
-                onClick={() => onOpenModal(project)}
+                onClick={() => onOpenModal(project, featuredFilteredProjects)}
               >
                 {/* Moving blurred aura behind each video container */}
                 <div className="moving-card-aura" />
@@ -932,7 +971,7 @@ export default function ProjectsSection({ videos, onOpenModal }: ProjectsSection
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      onOpenModal(project);
+                      onOpenModal(project, featuredFilteredProjects);
                     }}
                     className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-white hover:text-emerald-400 transition-colors uppercase tracking-wider flex-shrink-0"
                   >
@@ -947,7 +986,7 @@ export default function ProjectsSection({ videos, onOpenModal }: ProjectsSection
         {/* =================================================================== */}
         {/* REQUIREMENT 5: Vault Archive */}
         {/* =================================================================== */}
-        <div className="mt-20 pt-16 border-t border-white/10">
+        <div className="mt-14 pt-12 border-t border-white/10">
           <div className="mb-8">
             <span className="eyebrow-tag">
               // PRODUCTION VAULT ARCHIVE
@@ -956,7 +995,7 @@ export default function ProjectsSection({ videos, onOpenModal }: ProjectsSection
               Explore By Category Vault
             </h3>
             <p className="text-sm sm:text-base text-neutral-400 mt-1 max-w-xl">
-              Choose a discipline below to unlock its dedicated video showcase. Videos remain hidden until an option is selected.
+              Switch between disciplines below to view all videos in full grid mode.
             </p>
           </div>
 
@@ -1038,7 +1077,7 @@ export default function ProjectsSection({ videos, onOpenModal }: ProjectsSection
                   {categoryVideos.map((vid, vIdx) => (
                     <div
                       key={vid.id}
-                      onClick={() => onOpenModal(vid)}
+                      onClick={() => onOpenModal(vid, categoryVideos)}
                       className="spotlight-card rounded-2xl p-4 border border-white/15 hover:border-white/40 transition-all group cursor-pointer bg-neutral-950/80 flex flex-col justify-between"
                     >
                       <div>
