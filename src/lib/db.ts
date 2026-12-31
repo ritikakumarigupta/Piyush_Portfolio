@@ -65,6 +65,168 @@ function getDbFilePath(): string {
 
 const DEFAULT_VIDEOS: VideoProject[] = [
   {
+    "id": "vid-brand-v2-1",
+    "title": "Chandrika Brand Campaign Reel 02",
+    "category": "Personal Brand",
+    "categoryBadge": "BRAND COMMERCIAL & REEL",
+    "description": "Dynamic brand campaign edit with punchy motion cuts, crisp audio transitions, and vibrant commercial color grading.",
+    "videoUrl": "/uploads/videos/chandrika_new_reels.mp4",
+    "thumbnailUrl": "/uploads/thumbnails/chandrika_new_reels.jpg",
+    "tools": [
+      "Premiere Pro",
+      "DaVinci Resolve",
+      "After Effects",
+      "Sound Design"
+    ],
+    "tags": [
+      "Commercial",
+      "Brand Reel",
+      "Color Grade",
+      "Motion Cut"
+    ],
+    "order": 1,
+    "status": "published",
+    "views": "1.4M+",
+    "duration": "0:22",
+    "featured": true,
+    "createdAt": "2026-12-31T07:59:46.814Z"
+  },
+  {
+    "id": "vid-brand-v2-2",
+    "title": "Dr. Avinash Medical Authority Reel",
+    "category": "Personal Brand",
+    "categoryBadge": "DOCTOR & CLINICAL BRAND",
+    "description": "High-retention medical authority edit featuring animated visual callouts, crisp dialogue mastering, and clean pacing.",
+    "videoUrl": "/uploads/videos/dr_avinash_video_01.mp4",
+    "thumbnailUrl": "/uploads/thumbnails/dr_avinash_video_01.jpg",
+    "tools": [
+      "Premiere Pro",
+      "DaVinci Resolve",
+      "Motion Graphics",
+      "Audio Mix"
+    ],
+    "tags": [
+      "Healthcare",
+      "Doctor Reel",
+      "Authority",
+      "Kinetic Cut"
+    ],
+    "order": 2,
+    "status": "published",
+    "views": "1.1M+",
+    "duration": "0:55",
+    "featured": true,
+    "createdAt": "2026-12-31T08:00:16.178Z"
+  },
+  {
+    "id": "vid-brand-v2-3",
+    "title": "Dr. Suri Clinical Expertise & Brand Reel",
+    "category": "Personal Brand",
+    "categoryBadge": "CLINICAL AUTHORITY REEL",
+    "description": "Engaging clinical insight video designed for social reach with seamless B-roll sync, bold captions, and refined grading.",
+    "videoUrl": "/uploads/videos/dr_suri_video_02.mp4",
+    "thumbnailUrl": "/uploads/thumbnails/dr_suri_video_02.jpg",
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve",
+      "Typography"
+    ],
+    "tags": [
+      "Clinical",
+      "Educational",
+      "B-Roll Sync",
+      "Personal Brand"
+    ],
+    "order": 3,
+    "status": "published",
+    "views": "950K+",
+    "duration": "0:36",
+    "featured": true,
+    "createdAt": "2026-12-31T08:00:36.139Z"
+  },
+  {
+    "id": "vid-brand-v2-4",
+    "title": "Jalpa Brand Storytelling & Lifestyle Reel",
+    "category": "Personal Brand",
+    "categoryBadge": "LIFESTYLE & STORYTELLING",
+    "description": "Modern lifestyle storytelling edit balancing smooth speed ramps, emotional pacing, and crisp aesthetic color science.",
+    "videoUrl": "/uploads/videos/jalpa_new_reels_nap.mp4",
+    "thumbnailUrl": "/uploads/thumbnails/jalpa_new_reels_nap.jpg",
+    "tools": [
+      "DaVinci Resolve",
+      "Premiere Pro",
+      "Speed Ramps",
+      "Sound FX"
+    ],
+    "tags": [
+      "Lifestyle",
+      "Storytelling",
+      "Speed Ramps",
+      "Aesthetic"
+    ],
+    "order": 4,
+    "status": "published",
+    "views": "1.2M+",
+    "duration": "0:45",
+    "featured": true,
+    "createdAt": "2026-12-31T08:00:55.721Z"
+  },
+  {
+    "id": "vid-brand-v2-5",
+    "title": "Viral Podcast Hook & Highlight Cut",
+    "category": "Personal Brand",
+    "categoryBadge": "PODCAST & SHORT FORM",
+    "description": "High-retention podcast highlight clip crafted with multi-cam framing, dynamic zoom punches, and engaging caption rhythm.",
+    "videoUrl": "/uploads/videos/podcast_highlight_reel_01.mp4",
+    "thumbnailUrl": "/uploads/thumbnails/podcast_highlight_reel_01.jpg",
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "Dialogue Master",
+      "Kinetic Text"
+    ],
+    "tags": [
+      "Podcast",
+      "Short Form",
+      "Multi-Cam",
+      "High Retention"
+    ],
+    "order": 5,
+    "status": "published",
+    "views": "1.7M+",
+    "duration": "0:41",
+    "featured": true,
+    "createdAt": "2026-12-31T08:01:14.206Z"
+  },
+  {
+    "id": "vid-brand-v2-6",
+    "title": "Suri Clinic Brand Showcase & Walkthrough",
+    "category": "Personal Brand",
+    "categoryBadge": "CLINIC BRAND SHOWCASE",
+    "description": "Professional clinic brand showcase combining smooth facility reveals, trust-building pacing, and balanced audio master.",
+    "videoUrl": "/uploads/videos/suri_clinic_video_01.mp4",
+    "thumbnailUrl": "/uploads/thumbnails/suri_clinic_video_01.jpg",
+    "tools": [
+      "DaVinci Resolve",
+      "Premiere Pro",
+      "Color Science",
+      "Sound Mix"
+    ],
+    "tags": [
+      "Clinic Showcase",
+      "Brand Trust",
+      "Smooth Cuts",
+      "Commercial"
+    ],
+    "order": 6,
+    "status": "published",
+    "views": "880K+",
+    "duration": "0:28",
+    "featured": true,
+    "createdAt": "2026-12-31T08:01:27.205Z"
+  },
+  {
     "id": "vid-brand-1",
     "title": "Acne Care Skincare Authority Reel",
     "category": "Personal Brand",
@@ -84,7 +246,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Kinetic Typography",
       "High Retention"
     ],
-    "order": 1,
+    "order": 7,
     "status": "published",
     "views": "1.2M+",
     "duration": "0:45",
@@ -111,7 +273,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Brand Authority",
       "Sound Design"
     ],
-    "order": 2,
+    "order": 8,
     "status": "published",
     "views": "850K+",
     "duration": "0:38",
@@ -138,7 +300,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Beat Sync",
       "Viral Editing"
     ],
-    "order": 3,
+    "order": 9,
     "status": "published",
     "views": "2.4M+",
     "duration": "0:52",
@@ -165,7 +327,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Aesthetic Cut",
       "Brand Story"
     ],
-    "order": 4,
+    "order": 10,
     "status": "published",
     "views": "1.6M+",
     "duration": "0:30",
@@ -192,7 +354,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Doctor Reel",
       "Lower Thirds"
     ],
-    "order": 5,
+    "order": 11,
     "status": "published",
     "views": "980K+",
     "duration": "0:58",
@@ -219,7 +381,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Kinetic Hook",
       "Typography"
     ],
-    "order": 6,
+    "order": 12,
     "status": "published",
     "views": "1.1M+",
     "duration": "0:35",
@@ -246,7 +408,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Short Form",
       "B-Roll Sync"
     ],
-    "order": 7,
+    "order": 13,
     "status": "published",
     "views": "740K+",
     "duration": "0:48",
@@ -273,7 +435,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Vibrant Colors",
       "High Energy"
     ],
-    "order": 8,
+    "order": 14,
     "status": "published",
     "views": "1.8M+",
     "duration": "0:28",
@@ -300,7 +462,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Pop-up Elements",
       "Viral Hook"
     ],
-    "order": 9,
+    "order": 15,
     "status": "published",
     "views": "1.5M+",
     "duration": "0:50",
@@ -327,7 +489,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Product Showcase",
       "Cinematic"
     ],
-    "order": 10,
+    "order": 16,
     "status": "published",
     "views": "620K+",
     "duration": "0:30",
@@ -354,7 +516,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Dynamic Cut",
       "Audio Sync"
     ],
-    "order": 11,
+    "order": 17,
     "status": "published",
     "views": "790K+",
     "duration": "0:32",
@@ -381,7 +543,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Pastel Grade",
       "Reel Edit"
     ],
-    "order": 12,
+    "order": 18,
     "status": "published",
     "views": "1.3M+",
     "duration": "0:42",
@@ -408,7 +570,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "AI Cinema",
       "Macro Textures"
     ],
-    "order": 13,
+    "order": 19,
     "status": "published",
     "views": "1.8M+",
     "duration": "0:45",
@@ -435,7 +597,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Character VFX",
       "Kinetic Cut"
     ],
-    "order": 14,
+    "order": 20,
     "status": "published",
     "views": "2.1M+",
     "duration": "0:32",
@@ -462,7 +624,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Age Morph",
       "Visual Effects"
     ],
-    "order": 15,
+    "order": 21,
     "status": "published",
     "views": "3.2M+",
     "duration": "0:28",
@@ -489,7 +651,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Kling AI",
       "Cinematic Grade"
     ],
-    "order": 16,
+    "order": 22,
     "status": "published",
     "views": "4.1M+",
     "duration": "0:40",
@@ -516,7 +678,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Runway Gen-3",
       "Luxury Brand"
     ],
-    "order": 17,
+    "order": 23,
     "status": "published",
     "views": "1.9M+",
     "duration": "0:50",
@@ -543,7 +705,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Lighting Study",
       "Reel Edit"
     ],
-    "order": 18,
+    "order": 24,
     "status": "published",
     "views": "850K+",
     "duration": "0:24",
@@ -570,7 +732,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Educational Visual",
       "Sound FX"
     ],
-    "order": 19,
+    "order": 25,
     "status": "published",
     "views": "1.3M+",
     "duration": "0:22",
@@ -597,7 +759,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Product Launch",
       "Kinetic Cut"
     ],
-    "order": 20,
+    "order": 26,
     "status": "published",
     "views": "2.7M+",
     "duration": "0:48",
@@ -624,7 +786,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Photorealistic",
       "Aesthetic"
     ],
-    "order": 21,
+    "order": 27,
     "status": "published",
     "views": "920K+",
     "duration": "0:15",
@@ -651,7 +813,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Diffuse Light",
       "Commercial"
     ],
-    "order": 22,
+    "order": 28,
     "status": "published",
     "views": "1.1M+",
     "duration": "0:15",
@@ -678,7 +840,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Holographic UI",
       "Kling AI"
     ],
-    "order": 23,
+    "order": 29,
     "status": "published",
     "views": "640K+",
     "duration": "0:12",
@@ -705,7 +867,7 @@ const DEFAULT_VIDEOS: VideoProject[] = [
       "Paid Social",
       "High Conversion"
     ],
-    "order": 24,
+    "order": 30,
     "status": "published",
     "views": "890K+",
     "duration": "0:18",
